@@ -1,0 +1,17 @@
+name: Palomar full preflight
+on:
+  push:
+    branches: [palomar-preflight-152c496]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: atp89/monitoring-noise-bounds
+      commit: "152c496bafe97f8a82007b4f31880c6f61dcb50e"
+      pipeline_commit: "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8"
+      request_id: "qg67152c496b"
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
