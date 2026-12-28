@@ -1,0 +1,98 @@
+version: "v0.4"
+project:
+  name: "Sharp noise bounds for local monitoring and feedback across coupling settings"
+  description: >-
+    We optimize the trace of a sum of two real covariance matrices under
+    determinant constraints. Local powers scale with coupling and local cross
+    terms are affine in it. For unrestricted slopes we prove a sharp bound at
+    settings 1, 2 and 4. With gain product at most one the endpoints suffice
+    for a different sharp bound. Both optimizers work on the whole interval
+    in the stated cap ranges. In a separate finite-record model we bound
+    pooled determinant noise using the overlap of two record laws. Zero
+    gain gives a sharp fourfold example and a root-fidelity corollary.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: Apache-2.0
+classification:
+  arxiv: [math-ph, quant-ph]
+  msc2020: ["15A45", "81P15", "15B48"]
+sources:
+  - title: "Sharp noise bounds for local monitoring and feedback across coupling settings"
+    authors: ["Amos Poznanski"]
+    type: original-proof
+    relationship: other
+    note: >-
+      The substantive development is in this repository. It combines and
+      extends earlier private XL-QG6 and XL-QG7 derivations and Lean drafts.
+      The mathematical arguments here are submitted for checking. Priority
+      for the model-specific statements remains open.
+  - title: "Linear monitoring-feedback Model for Linearized gravity"
+    authors: ["Daisuke Miki", "Alfred Li", "Yiqiu Ma", "Yubao Liu", "Yanbei Chen"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/2611.17642"
+    note: >-
+      Equations 29 to 33 motivate the feedback choices. Equations 58 to 60
+      and 92 give context for the single-setting determinant constraint and
+      the role of changing configuration. Our affine matching is an additional
+      assumption.
+  - title: "Extremality Properties for the Basic Polarization Transformations"
+    authors: ["Mine Alsan"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/1301.5258"
+    note: >-
+      Theorem 1 at rho equal to one provides a precedent for the information
+      inequality in the root-fidelity comparison. Our proof proceeds directly
+      through a weighted Euclidean norm inequality.
+related_formalizations: []
+status:
+  scope: >-
+    Real two-by-two covariance matrices at one frequency. The trace
+    optima fix powers, intercepts and slopes across settings. The pooled
+    theorems instead match the response conditional on each record.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib v4.36.0, Lake Comparator and Python."
+      prompting_notes: >-
+        Amos Poznanski directed the research questions, requested symbolic
+        searches with blind tests, audits and Lean verification, and
+        commissioned this combined formalization.
+  notes: >-
+    Substantial AI assistance in derivation, review, writing and all Lean
+    implementation. In earlier experiments QFON assisted with algebraic
+    manipulations and candidate ranking. The converse proofs, explicit
+    hypotheses and assembly of the theorems required separate reasoning.
+    No model output is trusted by the proofs.
+fidelity:
+  divergences: >-
+    Local determinant floors and the response law are assumed. Additional
+    diagonal noise can vary. The record theorem assumes a matched response
+    even for labels assigned zero weight in a setting. Pooling is a weighted
+    sum of covariances. The decision result formalizes the sum-of-maxima
+    score. There is no derivation of monitoring stability from fundamental
+    physics, inference about all classical channels, or experimental claim.
+review:
+  status: self-assessed
+  notes: >-
+    Local machine checking and analytical review with AI assistance.
+    Independent human review is outstanding. Only the Challenge statements
+    have intentional holes. Scope and provenance are described in the README.
+alignment:
+  namespace: NoiseBounds
+  statements:
+    - {source: "README, Fixed monitors", lean: NoiseBounds.unrestrictedOptimum, module: Solution, status: proved}
+    - {source: "README, Fixed monitors", lean: NoiseBounds.gainLimitedOptimum, module: Solution, status: proved}
+    - {source: "README, Matched records", lean: NoiseBounds.twoSettingMean, module: Solution, status: proved}
+    - {source: "README, Matched records", lean: NoiseBounds.recordOverlap, module: Solution, status: proved}
+    - {source: "README, Fourfold example", lean: NoiseBounds.decisionBound, module: Solution, status: proved}
+    - {source: "README, Fourfold example", lean: NoiseBounds.overlapSharp, module: Solution, status: proved}
+    - {source: "README, Zero gain", lean: NoiseBounds.scalarReduction, module: Solution, status: proved}
+    - {source: "README, Zero gain", lean: NoiseBounds.zeroGainFidelity, module: Solution, status: proved}
+    - {source: "README, Fourfold example", lean: NoiseBounds.unitGainEscape, module: Solution, status: proved}

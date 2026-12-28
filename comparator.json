@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NoiseBounds.unrestrictedOptimum",
+    "NoiseBounds.gainLimitedOptimum",
+    "NoiseBounds.twoSettingMean",
+    "NoiseBounds.recordOverlap",
+    "NoiseBounds.decisionBound",
+    "NoiseBounds.overlapSharp",
+    "NoiseBounds.scalarReduction",
+    "NoiseBounds.zeroGainFidelity",
+    "NoiseBounds.unitGainEscape"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
